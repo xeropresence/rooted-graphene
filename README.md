@@ -246,7 +246,7 @@ Once GrapheneOS is installed
     fastboot flashing lock
     ```
 * Confirm by pressing volume down and then power. Then reboot.
-* Remember: **Do not uncheck `OEM unlocking`!** (to avoid [hard-bricking](https://github.com/chenxiaolong/avbroot/blob/v3.12.0/README.md#warnings-and-caveats))  
+* Remember: **Do not disable `OEM unlocking`!** (to avoid [hard-bricking](https://github.com/chenxiaolong/avbroot/blob/v3.12.0/README.md#warnings-and-caveats))  
   That is, in Graphene's startup wizard, leave this box unticked 👇️  
   <img src="https://github.com/schnatterer/rooted-graphene/assets/1824962/6ef90b46-2070-4d08-80d4-5f4a0e749cbe" width="216" height="480" alt="Screenshot of GrapheneOS recommending to lock">  
   Note: The OTA contains [OEMUnlockOnBoot](https://github.com/chenxiaolong/OEMUnlockOnBoot), so OEM locking should be impossible.  
@@ -255,7 +255,10 @@ Once GrapheneOS is installed
 #### Set up OTA updates
 
 * [Disable System Updater app](https://github.com/chenxiaolong/avbroot#ota-updates) (or block its network access) from Settings -> Apps -> See all apps -> (three-dot menu) -> Show system -> (find "System Updater" app).
-* Open Custota app and set the OTA server URL to point to this OTA server: https://rooted-graphene.github.io/ota/magisk
+* Open Custota app and set the OTA server URL to point to this OTA server:
+    * If you used the magisk OTA release : https://rooted-graphene.github.io/ota/magisk
+    * If you used the pixincreate OTA release : https://rooted-graphene.github.io/ota/pixincreate
+    * Else, for the non-root release, use : https://rooted-graphene.github.io/ota/rootless
 
 Alternatively you could do updates manually via `adb sideload`:
 * reboot the device and begin holding the volume down button until it boots up into the bootloader interface
@@ -274,7 +277,7 @@ And then upgrade.
 (if custota should tell you that you're on the latest version, you can force an upgrade by long pressing `Version` and 
 then selecting `Allow reinstall`).
 
-If you want to gain root again, just switch back to this URL in custota: https://rooted-graphene.github.io/ota/magisk/
+If you want to gain root again, just switch back to this URL in custota: https://rooted-graphene.github.io/ota/magisk/ or https://rooted-graphene.github.io/ota/pixincreate (for pixincreate's magisk fork).
 And then upgrade.
 
 ## Magisk preinit strings
